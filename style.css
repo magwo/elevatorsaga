@@ -157,6 +157,28 @@ button.right {
     padding-top: 10px;
 }
 
+.codetoolbar {
+    width: 1220px;
+    margin: 0 auto -5px auto;
+    text-align: right;
+}
+
+.vimtoggle {
+    cursor: pointer;
+    color: #555;
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.vimtoggle input {
+    vertical-align: middle;
+    cursor: pointer;
+}
+
 .CodeMirror {
     font: 14px Consolas, Monaco, monospace;
     width: 1220px;

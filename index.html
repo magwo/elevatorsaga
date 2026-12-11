@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="font-awesome-4.1-1.0/css/font-awesome.min.css" type="text/css" media="all">
     <link href='//fonts.googleapis.com/css?family=Oswald:400,700,300' rel='stylesheet' type='text/css'>
     <link rel="stylesheet" href="libs/codemirror/codemirror.css">
+    <link rel="stylesheet" href="libs/codemirror/addon/dialog/dialog.css">
     <link rel="stylesheet" href="libs/codemirror/themes/solarized.css">
     <link rel="stylesheet" href="style.css" type="text/css" media="all">
 
@@ -15,6 +16,10 @@
 
     <script type="text/javascript" src="libs/codemirror/codemirror.js"></script>
     <script type="text/javascript" src="libs/codemirror/addon/edit/closebrackets.js"></script>
+    <script type="text/javascript" src="libs/codemirror/addon/search/searchcursor.js"></script>
+    <script type="text/javascript" src="libs/codemirror/addon/dialog/dialog.js"></script>
+    <script type="text/javascript" src="libs/codemirror/addon/edit/matchbrackets.js"></script>
+    <script type="text/javascript" src="libs/codemirror/keymap/vim.js"></script>
     <script type="text/javascript" src="libs/codemirror/mode/javascript/javascript.js"></script>
 
     <script type="text/javascript" src="libs/unobservable.js"></script>
@@ -166,6 +171,11 @@
         </div>
 
         <div class="codestatus"></div>
+        <div class="codetoolbar">
+            <label class="vimtoggle unselectable" title="Use Vim key bindings in the editor">
+                <input type="checkbox" id="vim_mode_toggle"> Vim mode
+            </label>
+        </div>
         <div class="code">
             <textarea name="Code" id="code"></textarea>
         </div>
