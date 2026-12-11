@@ -1,6 +1,8 @@
 
 var createEditor = function() {
     var lsKey = "elevatorCrushCode_v5";
+    var vimModeKey = "elevatorVimMode";
+    var vimModeEnabled = localStorage.getItem(vimModeKey) === "true";
 
     var cm = CodeMirror.fromTextArea(document.getElementById("code"), {
         lineNumbers: true,
@@ -8,6 +10,7 @@ var createEditor = function() {
         indentWithTabs: false,
         theme: "solarized light",
         mode: "javascript",
+        keyMap: vimModeEnabled ? "vim" : "default",
         autoCloseBrackets: true,
         extraKeys: {
             // the following Tab key mapping is from http://codemirror.net/doc/manual.html#keymaps
@@ -53,6 +56,18 @@ var createEditor = function() {
     } else {
         reset();
     }
+
+    var setVimMode = function(enabled) {
+        vimModeEnabled = enabled;
+        $("#vim_mode_toggle").prop("checked", enabled);
+        cm.setOption("keyMap", enabled ? "vim" : "default");
+        localStorage.setItem(vimModeKey, enabled);
+    };
+
+    $("#vim_mode_toggle").prop("checked", vimModeEnabled).change(function() {
+        setVimMode($(this).is(":checked"));
+        cm.focus();
+    });
 
     $("#button_save").click(function() {
         saveCode();
